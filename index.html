@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupware 3.0 - ダッシュボード</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Groupware 3.0</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#dashboard">ダッシュボード</a></li>
+                    <li><a href="#schedule">スケジュール</a></li>
+                    <li><a href="#board">掲示板</a></li>
+                    <li><a href="#files">ファイル</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <span>山田太郎</span>
+                <div class="avatar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        <div class="dashboard-container">
+            <h2 class="dashboard-title">ダッシュボード</h2>
+            
+            <!-- ダッシュボードグリッド -->
+            <div class="dashboard-grid">
+                <!-- スケジューラー -->
+                <section class="widget scheduler-widget">
+                    <div class="widget-header">
+                        <h3>今週のスケジュール</h3>
+                        <button class="widget-btn">詳細表示</button>
+                    </div>
+                    <div class="scheduler-container">
+                        <div class="week-nav">
+                            <button class="nav-btn" id="prevWeek">&lt;</button>
+                            <span class="current-week" id="currentWeek">2024年8月5日 - 8月11日</span>
+                            <button class="nav-btn" id="nextWeek">&gt;</button>
+                        </div>
+                        <div class="schedule-grid">
+                            <div class="time-column">
+                                <div class="time-slot">9:00</div>
+                                <div class="time-slot">10:00</div>
+                                <div class="time-slot">11:00</div>
+                                <div class="time-slot">12:00</div>
+                                <div class="time-slot">13:00</div>
+                                <div class="time-slot">14:00</div>
+                                <div class="time-slot">15:00</div>
+                                <div class="time-slot">16:00</div>
+                                <div class="time-slot">17:00</div>
+                            </div>
+                            <div class="days-container" id="daysContainer">
+                                <!-- 日付別スケジュールがJSで動的生成される -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 掲示板 -->
+                <section class="widget board-widget">
+                    <div class="widget-header">
+                        <h3>最新のお知らせ</h3>
+                        <button class="widget-btn">全て表示</button>
+                    </div>
+                    <div class="board-container">
+                        <div class="board-item">
+                            <div class="board-meta">
+                                <span class="board-date">2024/08/04</span>
+                                <span class="board-category important">重要</span>
+                            </div>
+                            <h4 class="board-title">システムメンテナンスのお知らせ</h4>
+                            <p class="board-excerpt">8月10日(土) 2:00-6:00にシステムメンテナンスを実施します...</p>
+                        </div>
+                        <div class="board-item">
+                            <div class="board-meta">
+                                <span class="board-date">2024/08/03</span>
+                                <span class="board-category general">一般</span>
+                            </div>
+                            <h4 class="board-title">新機能リリースのご案内</h4>
+                            <p class="board-excerpt">グループウェア3.0の新機能をリリースしました...</p>
+                        </div>
+                        <div class="board-item">
+                            <div class="board-meta">
+                                <span class="board-date">2024/08/02</span>
+                                <span class="board-category event">イベント</span>
+                            </div>
+                            <h4 class="board-title">月次全体会議について</h4>
+                            <p class="board-excerpt">8月の全体会議は8月15日(木) 14:00から開催します...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ファイル共有 -->
+                <section class="widget files-widget">
+                    <div class="widget-header">
+                        <h3>最近のファイル</h3>
+                        <button class="widget-btn">ファイル管理</button>
+                    </div>
+                    <div class="files-container">
+                        <div class="file-item">
+                            <div class="file-icon document"></div>
+                            <div class="file-info">
+                                <span class="file-name">プロジェクト提案書.docx</span>
+                                <span class="file-meta">山田太郎 • 2024/08/04</span>
+                            </div>
+                            <button class="file-action">ダウンロード</button>
+                        </div>
+                        <div class="file-item">
+                            <div class="file-icon spreadsheet"></div>
+                            <div class="file-info">
+                                <span class="file-name">売上レポート_7月.xlsx</span>
+                                <span class="file-meta">佐藤花子 • 2024/08/03</span>
+                            </div>
+                            <button class="file-action">ダウンロード</button>
+                        </div>
+                        <div class="file-item">
+                            <div class="file-icon presentation"></div>
+                            <div class="file-info">
+                                <span class="file-name">新商品発表資料.pptx</span>
+                                <span class="file-meta">田中一郎 • 2024/08/02</span>
+                            </div>
+                            <button class="file-action">ダウンロード</button>
+                        </div>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">+</div>
+                            <p>ファイルをドラッグ&ドロップ</p>
+                            <input type="file" id="fileInput" multiple hidden>
+                            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">ファイル選択</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="widget faq-widget">
+                    <div class="widget-header">
+                        <h3>よくある質問</h3>
+                        <button class="widget-btn">FAQ一覧</button>
+                    </div>
+                    <div class="faq-container">
+                        <div class="faq-search">
+                            <input type="text" placeholder="質問を検索..." id="faqSearch">
+                            <button class="search-btn">検索</button>
+                        </div>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFaq(this)">
+                                    <span>パスワードを忘れた場合はどうすればよいですか？</span>
+                                    <span class="faq-toggle">+</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>ログイン画面の「パスワードを忘れた方」リンクをクリックし、登録されたメールアドレスを入力してください。リセット用のリンクが送信されます。</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFaq(this)">
+                                    <span>ファイルのアップロード容量制限はありますか？</span>
+                                    <span class="faq-toggle">+</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>1ファイルあたり最大100MBまでアップロード可能です。複数ファイルの同時アップロードも対応しています。</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFaq(this)">
+                                    <span>スケジュールの共有方法を教えてください</span>
+                                    <span class="faq-toggle">+</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>スケジュール登録時に「共有設定」で対象者を選択できます。部署単位での共有も可能です。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 GroupWare 3.0. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
